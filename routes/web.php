@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Models\Aprendiz;
+use App\Http\Controllers\Auth\RegistroController;
 
 Route::get('/', function () {
     return view('pagina'); // O la vista que corresponda
@@ -58,27 +59,4 @@ Route::get('/aprendices/{id}/editar', [PersonaController::class, 'editar'])
 
 Route::put('/aprendices/{id}', [PersonaController::class, 'actualizar'])
     ->whereNumber('id');
-
-Route::post('/registro', function (Request $request) {
-    // 1. Validar (asegúrate de que los campos coincidan con tu formulario)
-    $request->validate([
-        'nombre' => 'required',
-        'apellidos' => 'required',
-        'num_documento' => 'required|unique:aprendiz',
-        'correo' => 'required|email|unique:aprendiz',
-        'password' => 'required|min:6|confirmed',
-    ]);
-
-    // 2. Guardar en la tabla aprendiz
-    Aprendiz::create([
-        'num_documento' => $request->num_documento,
-        'nombre' => $request->nombre,
-        'apellidos' => $request->apellidos,
-        'correo' => $request->correo,
-        'password' => $request->password, // Se encripta solo por el 'casts' que pusimos
-        // ... otros campos como telefono, ficha, etc.
-    ]);
-
-    // 3. Redirigir
-    return redirect('/login')->with('success', '¡Registro exitoso!');
-})->name('registro.guardar');
+Route::post('/registro', [RegistroController::class, 'store'])->name('registro.store');

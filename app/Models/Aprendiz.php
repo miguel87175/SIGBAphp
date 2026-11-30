@@ -2,30 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['num_documento', 'telefono', 'nombre', 'apellidos', 'correo', 'fecha_nacimiento', 'edad', 'num_ficha', 'id_apoyo', 'id_acudiente', 'password'])]
-#[Hidden(['password', 'remember_token'])]
-class Aprendiz extends Authenticatable
+class Aprendiz extends Model
 {
-    use Notifiable;
-
-    // Le decimos a Laravel el nombre exacto de la tabla en phpMyAdmin
     protected $table = 'aprendiz';
+    protected $primaryKey = 'idaprendiz';
+    public $timestamps = false;
 
-    // Le decimos que la llave primaria es num_documento y NO es autoincremental
-    protected $primaryKey = 'num_documento';
-    public $incrementing = false;
-    protected $keyType = 'int';
+    protected $fillable = [
+        'usuario_id',
+        'ficha_idFicha',
+        'acudiente_idAcudiente',
+        'fechanacimiento',
+        'edad',
+    ];
 
-    // Encriptación automática de contraseña (Laravel 12)
-    protected function casts(): array
+    public function usuario()
     {
-        return [
-            'password' => 'hashed',
-        ];
+        return $this->belongsTo(User::class, 'usuario_id', 'id');
     }
 }
