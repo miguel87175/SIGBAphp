@@ -9,8 +9,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="inisio.css">
+    @vite(['resources/css/LandingPage/login.css', 'resources/js/LandingPage/login.js'])
 </head> 
-<body>
+<body style="background-image: url('{{ asset('img/SENAA.png') }}'); ...">
     <div class="esquina-verde-izquierda-grande"></div>
     <div class="esquina-verde-izquierda-pequeña"></div>
 
@@ -21,7 +22,7 @@
     <div class="login-container">
         <div class="login-header">
             <div class="logo-sena">
-                <img src="../IMG/logo-sena.png" alt="Logo-SENA" class="img-logo">
+                <img src="{{ asset('img/logosena.png') }}" alt="Logo SENA" class="img-logo">
             </div>
             <div class="separator"></div>
             <div class="header-text">
@@ -84,8 +85,8 @@
                 <label class="recordarme">
                     <input type="checkbox" id="recordarme" name="recordarme"> Recordarme
                 </label>
-                <!-- NOTA: Cambia el '#' por tu ruta de Laravel, ej: {{ route('olvido') }} -->
-                <a href="#" id="irAOlvido">¿Olvidaste tu contraseña?</a>
+                <!-- NOTA: Cambia el '#' por tu ruta de Laravel, ej: {{ route('olvido-contraseña') }} -->
+                <a href="{{ route('olvido-contraseña') }}" id="irAOlvido">¿Olvidaste tu contraseña?</a>
             </div>
 
             <button type="submit" class="btn">
@@ -96,7 +97,7 @@
 
             <p class="cambio-form">
                 <!-- NOTA: Cambia el '#' por tu ruta de Laravel, ej: {{ route('registro') }} -->
-                ¿No tienes cuenta? <a href="#" id="irARegistro">Regístrate aquí</a>
+                ¿No tienes cuenta? <a href="{{ route('registro') }}" id="irARegistro">Regístrate aquí</a>
             </p>
         </form>
 

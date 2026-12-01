@@ -7,15 +7,29 @@
     <meta name="description" content="Registro de nuevos usuarios en el sistema">
     <title>Crear Cuenta</title>
     @vite(['resources/css/LandingPage/registro.css', 'resources/js/LandingPage/registro.js'])
+    <!-- Asegúrate de tener FontAwesome para los iconos, si no lo tienes en el layout -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body style="background-image: url('{{ asset('img/FotoCSF.jpg') }}'); ...">
+<body style="background-image: url('{{ asset('img/SENAA.png') }}'); ...">
 
     <main class="login-container">
+<form class="form" id="registroForm" action="{{ route('registro.store') }}" method="POST" novalidate>
+            @csrf
+        <!-- ============ HEADER (Conectado con tu CSS) ============ -->
+        <header class="login-header">
+            <!-- Ajusta la ruta de la imagen según tu proyecto, por ejemplo: {{ asset('img/logo-sena.png') }} -->
+            <img src="{{ asset('img/logosena.png') }}" alt="Logo SENA" class="img-logo">
+            <div class="separator"></div>
+            <div class="header-text">
+                <h1>SIGBA</h1>
+            </div>
+        </header>
+        <p class="subtitle">Sistema de Gestión de Bienestar Aprendiz</p>
+        <div class="header-line"></div>
 
-
-        <form class="form" id="registroForm" action="{{ route('registro.store') }}" method="POST" novalidate>
-    @csrf
+        <!-- ============ FORMULARIO ============ -->
+        
 
             <h2>Crear Cuenta</h2>
 
@@ -25,31 +39,37 @@
 
                 <div class="input-group">
                     <label for="regUsuario">Nombre completo</label>
-                    <input
-                        type="text"
-                        id="regUsuario"
-                        name="regUsuario"
-                        placeholder="Digite su nombre completo"
-                        autocomplete="name"
-                        minlength="3"
-                        maxlength="50"
-                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,50}"
-                        title="Solo letras y espacios (mínimo 3, máximo 50 caracteres)"
-                        required>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user icon-left"></i>
+                        <input
+                            type="text"
+                            id="regUsuario"
+                            name="regUsuario"
+                            placeholder="Digite su nombre completo"
+                            autocomplete="name"
+                            minlength="3"
+                            maxlength="50"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,50}"
+                            title="Solo letras y espacios (mínimo 3, máximo 50 caracteres)"
+                            required>
+                    </div>
                     <small class="error-campo" id="errorRegUsuario" aria-live="polite"></small>
                 </div>
 
                 <div class="input-group">
                     <label for="regEmail">Correo electrónico</label>
-                    <input
-                        type="email"
-                        id="regEmail"
-                        name="regEmail"
-                        placeholder="tucorreo@ejemplo.com"
-                        autocomplete="email"
-                        maxlength="100"
-                        title="Ingresa un correo electrónico válido"
-                        required>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope icon-left"></i>
+                        <input
+                            type="email"
+                            id="regEmail"
+                            name="regEmail"
+                            placeholder="tucorreo@ejemplo.com"
+                            autocomplete="email"
+                            maxlength="100"
+                            title="Ingresa un correo electrónico válido"
+                            required>
+                    </div>
                     <small class="error-campo" id="errorRegEmail" aria-live="polite"></small>
                 </div>
 
@@ -65,28 +85,34 @@
 
                 <div class="input-group">
                     <label for="regNumDoc">Número de documento</label>
-                    <input
-                        type="text"
-                        id="regNumDoc"
-                        name="regNumDoc"
-                        placeholder="Ej: 1023456789"
-                        inputmode="numeric"
-                        pattern="[0-9]{6,12}"
-                        maxlength="12"
-                        title="Solo números, entre 6 y 12 dígitos"
-                        required>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-id-card icon-left"></i>
+                        <input
+                            type="text"
+                            id="regNumDoc"
+                            name="regNumDoc"
+                            placeholder="Ej: 1023456789"
+                            inputmode="numeric"
+                            pattern="[0-9]{6,12}"
+                            maxlength="12"
+                            title="Solo números, entre 6 y 12 dígitos"
+                            required>
+                    </div>
                     <small class="error-campo" id="errorRegNumDoc" aria-live="polite"></small>
                 </div>
 
                 <div class="input-group">
                     <label for="regFechaNac">Fecha de nacimiento</label>
-                    <input
-                        type="date"
-                        id="regFechaNac"
-                        name="regFechaNac"
-                        max=""
-                        title="Selecciona tu fecha de nacimiento"
-                        required>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-calendar-days icon-left"></i>
+                        <input
+                            type="date"
+                            id="regFechaNac"
+                            name="regFechaNac"
+                            max=""
+                            title="Selecciona tu fecha de nacimiento"
+                            required>
+                    </div>
                     <small class="error-campo" id="errorRegFechaNac" aria-live="polite"></small>
                 </div>
             </fieldset>
@@ -97,30 +123,36 @@
 
                 <div class="input-group">
                     <label for="regNombreAcudiente">Nombre del acudiente</label>
-                    <input
-                        type="text"
-                        id="regNombreAcudiente"
-                        name="regNombreAcudiente"
-                        placeholder="Nombre completo del acudiente"
-                        autocomplete="name"
-                        minlength="3"
-                        maxlength="50"
-                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,50}"
-                        title="Solo letras y espacios (mínimo 3, máximo 50 caracteres)">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-group icon-left"></i>
+                        <input
+                            type="text"
+                            id="regNombreAcudiente"
+                            name="regNombreAcudiente"
+                            placeholder="Nombre completo del acudiente"
+                            autocomplete="name"
+                            minlength="3"
+                            maxlength="50"
+                            pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]{3,50}"
+                            title="Solo letras y espacios (mínimo 3, máximo 50 caracteres)">
+                    </div>
                     <small class="error-campo" id="errorRegNombreAcudiente" aria-live="polite"></small>
                 </div>
 
                 <div class="input-group">
                     <label for="regTelAcudiente">Teléfono del acudiente</label>
-                    <input
-                        type="tel"
-                        id="regTelAcudiente"
-                        name="regTelAcudiente"
-                        placeholder="Ej: 3001234567"
-                        inputmode="numeric"
-                        pattern="[0-9]{7,10}"
-                        maxlength="10"
-                        title="Solo números, entre 7 y 10 dígitos">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone icon-left"></i>
+                        <input
+                            type="tel"
+                            id="regTelAcudiente"
+                            name="regTelAcudiente"
+                            placeholder="Ej: 3001234567"
+                            inputmode="numeric"
+                            pattern="[0-9]{7,10}"
+                            maxlength="10"
+                            title="Solo números, entre 7 y 10 dígitos">
+                    </div>
                     <small class="error-campo" id="errorRegTelAcudiente" aria-live="polite"></small>
                 </div>
             </fieldset>
@@ -131,47 +163,54 @@
 
                 <div class="input-group">
                     <label for="regPassword">Contraseña</label>
-                    <input
-                        type="password"
-                        id="regPassword"
-                        name="regPassword"
-                        placeholder="Crea una contraseña"
-                        autocomplete="new-password"
-                        minlength="6"
-                        maxlength="100"
-                        title="La contraseña debe tener al menos 6 caracteres"
-                        required>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock icon-left"></i>
+                        <input
+                            type="password"
+                            id="regPassword"
+                            name="regPassword"
+                            placeholder="Crea una contraseña"
+                            autocomplete="new-password"
+                            minlength="6"
+                            maxlength="100"
+                            title="La contraseña debe tener al menos 6 caracteres"
+                            required>
+                    </div>
                     <small class="error-campo" id="errorRegPassword" aria-live="polite"></small>
                 </div>
 
                 <div class="input-group">
                     <label for="regPassword2">Confirmar contraseña</label>
-                    <input
-                        type="password"
-                        id="regPassword2"
-                        name="regPassword2"
-                        placeholder="Repite la contraseña"
-                        autocomplete="new-password"
-                        minlength="6"
-                        maxlength="100"
-                        title="Repite la misma contraseña"
-                        required>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock icon-left"></i>
+                        <input
+                            type="password"
+                            id="regPassword2"
+                            name="regPassword2"
+                            placeholder="Repite la contraseña"
+                            autocomplete="new-password"
+                            minlength="6"
+                            maxlength="100"
+                            title="Repite la misma contraseña"
+                            required>
+                    </div>
                     <small class="error-campo" id="errorRegPassword2" aria-live="polite"></small>
                 </div>
             </fieldset>
 
+            <!-- ============ TÉRMINOS Y CONDICIONES ============ -->
             <div class="input-group terminos-grupo">
-    <label class="checkbox-terminos">
-        <input type="checkbox" id="aceptaTerminos" name="aceptaTerminos" required>
-        <span class="texto-terminos">
-            He leído y acepto los
-            <a href="#" id="abrirTerminos">Términos y Condiciones</a>
-            y la
-            <a href="#" id="abrirPrivacidad">Política de Privacidad</a>
-        </span>
-    </label>
-    <small class="error-campo" id="errorAceptaTerminos" aria-live="polite"></small>
-</div>
+                <label class="checkbox-terminos">
+                    <input type="checkbox" id="aceptaTerminos" name="aceptaTerminos" required>
+                    <span class="texto-terminos">
+                        He leído y acepto los
+                        <a href="#" id="abrirTerminos">Términos y Condiciones</a>
+                        y la
+                        <a href="#" id="abrirPrivacidad">Política de Privacidad</a>
+                    </span>
+                </label>
+                <small class="error-campo" id="errorAceptaTerminos" aria-live="polite"></small>
+            </div>
 
             <button type="submit" class="btn">Registrarse</button>
 
@@ -184,19 +223,21 @@
         </form>
     </main>
     
+    <!-- ============ MODAL ============ -->
     <div class="modal-overlay" id="modalOverlay" hidden>
-    <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
-        <header class="modal-header">
-            <h3 id="modalTitulo">Título</h3>
-            <button type="button" class="modal-cerrar" id="cerrarModal" aria-label="Cerrar">×</button>
-        </header>
-        <div class="modal-body" id="modalBody">
-            <!-- El contenido se inyecta desde JS -->
+        <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+            <header class="modal-header">
+                <h3 id="modalTitulo">Título</h3>
+                <button type="button" class="modal-cerrar" id="cerrarModal" aria-label="Cerrar">×</button>
+            </header>
+            <div class="modal-body" id="modalBody">
+                <!-- El contenido se inyecta desde JS -->
+            </div>
+            <footer class="modal-footer">
+                <button type="button" class="btn btn-modal" id="aceptarModal">Entendido</button>
+            </footer>
         </div>
-        <footer class="modal-footer">
-            <button type="button" class="btn btn-modal" id="aceptarModal">Entendido</button>
-        </footer>
     </div>
-</div>
 </body>
+
 </html>

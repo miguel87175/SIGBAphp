@@ -9,8 +9,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="inisio.css">
+    @vite(['resources/css/LandingPage/login.css', 'resources/js/LandingPage/login.js'])
 </head> 
-<body>
+<body style="background-image: url('{{ asset('img/SENAA.png') }}'); ...">
     <div class="esquina-verde-izquierda-grande"></div>
     <div class="esquina-verde-izquierda-pequeña"></div>
 
@@ -21,7 +22,7 @@
     <div class="login-container">
         <div class="login-header">
             <div class="logo-sena">
-                <img src="../IMG/logo-sena.png" alt="Logo-SENA" class="img-logo">
+                <img src="('{{ asset('img/Logosimbolo_SENA_2022.svg.webp') }}')" alt="Logo-SENA" class="img-logo">
             </div>
             <div class="separator"></div>
             <div class="header-text">
