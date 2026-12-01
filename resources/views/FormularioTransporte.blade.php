@@ -105,7 +105,9 @@
             
         </section>
 
-        <form id="formularioTransporte" novalidate>
+        <form id="formularioTransporte" action="{{ route('formulario.transporte.store') }}" method="POST" novalidate>
+    @csrf
+    <!-- ... resto del formulario ... -->
 
             <section class="seccion">
                 <h3>1. Información personal</h3>
@@ -361,7 +363,7 @@
             <section class="seccion autorizacion">
                 <h3>6. Declaración del aprendiz</h3>
                 <label class="check">
-                    <input type="checkbox" id="declaracion" name="declaracion" value="Acepto" required>
+                    <input type="checkbox" id="declaracion" name="declaracion" value="1" required>
                     <span>
                         Declaro que la información suministrada es verdadera y autorizo su revisión
                         para los fines relacionados con la orientación y evaluación de esta solicitud,

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Apoyo de Sostenimiento | Bienestar al Aprendiz - SENA</title>
 @vite(['resources/css/FormularioMonetario.css', 'resources/js/FormularioMonetario.js'])
 </head>
@@ -69,7 +70,8 @@
             
         </section>
 
-        <form id="formularioBienestar" novalidate>
+        <form id="formularioBienestar" action="{{ route('formulario.monetario.store') }}" method="POST" novalidate>
+    @csrf
 
             <!-- SECCIÓN 1 -->
             <section class="seccion">

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Apoyo de Alimentación | Bienestar al Aprendiz - SENA</title>
 
     <!-- Conexión con los estilos CSS -->
@@ -73,7 +73,7 @@
             </ul>
         </section>
 
-        <form id="formularioBienestar" novalidate>
+        <form id="formularioBienestar"  action="{{ route('formulario.alimentacion.store') }}" method="POST" novalidate>
 
             <!-- SECCIÓN 1: INFORMACIÓN PERSONAL -->
 
@@ -330,8 +330,7 @@
                 <h3>6. Declaración del aprendiz</h3>
 
                 <label class="check">
-                    <input type="checkbox" name="declaracion"
-                           value="Acepto" required>
+                    <input type="checkbox" id="declaracion" name="declaracion" value="1" required>
 
                     <span>
                         Declaro que la información suministrada es

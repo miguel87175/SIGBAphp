@@ -62,3 +62,9 @@ Route::put('/aprendices/{id}', [PersonaController::class, 'actualizar'])
 Route::post('/registro', [RegistroController::class, 'store'])->name('AlmacenarRegistro');
 
 Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'])->name('VerificarLogin');
+
+Route::post('/formulario-alimentacion', [App\Http\Controllers\FormularioAlimentacionController::class, 'store'])->name('formulario.alimentacion.store');
+
+Route::post('/formulario-monetario', [App\Http\Controllers\FormularioMonetarioController::class, 'store'])->name('formulario.monetario.store');
+
+Route::post('/formulario-transporte', [App\Http\Controllers\FormularioTransporteController::class, 'store'])->name('formulario.transporte.store');

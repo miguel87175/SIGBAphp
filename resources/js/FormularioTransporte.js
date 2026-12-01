@@ -1,14 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
     const formulario = document.getElementById('formularioTransporte');
 
+    if (!formulario) return;
+
     formulario.addEventListener('submit', function(event) {
-        event.preventDefault(); // Evita el envío automático para validar primero
+        event.preventDefault(); 
 
         let esValido = true;
 
-        // Función auxiliar para validar campos de texto requeridos
         function validarTexto(id, nombreCampo, maxLength) {
             const input = document.getElementById(id);
+            if(!input) return;
             const valor = input.value.trim();
             if (!valor) {
                 marcarError(input, `El campo "${nombreCampo}" es obligatorio.`);
@@ -21,9 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Función auxiliar para validar menús desplegables (selects)
         function validarSelect(id, nombreCampo) {
             const select = document.getElementById(id);
+            if(!select) return;
             if (!select.value) {
                 marcarError(select, `Debe seleccionar una opción en "${nombreCampo}".`);
                 esValido = false;
@@ -54,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
             marcarError(correo, 'El correo electrónico es obligatorio.');
             esValido = false;
         } else if (!regexCorreo.test(valCorreo)) {
-            marcarError(correo, 'Ingrese un correo electrónico válido (ej. ejemplo@correo.com).');
+            marcarError(correo, 'Ingrese un correo electrónico válido.');
             esValido = false;
         } else {
             quitarError(correo);
@@ -115,16 +117,57 @@ document.addEventListener('DOMContentLoaded', () => {
             esValido = false;
         }
 
-        // --- RESULTADO FINAL ---
+        // --- RESULTADO FINAL Y ENVÍO A LARAVEL ---
         if (esValido) {
-            alert('¡Formulario validado con éxito! La solicitud ha sido registrada correctamente.');
-            formulario.submit(); // Descomenta o ajusta si envías los datos mediante AJAX
+            const formData = new FormData(formulario);
+            
+            // Arreglo del token CSRF para que no falle
+            const csrfToken = document.querySelector('input[name="_token"]')?.value || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            const sesion = JSON.parse(localStorage.getItem('sesionActiva'));
+            if (sesion && sesion.id) {
+                formData.append('usuario_id', sesion.id);
+            }
+
+            if (declaracion.checked) {
+                formData.set('declaracion', '1');
+            }
+
+            const btnEnviar = formulario.querySelector('.btn-enviar');
+            btnEnviar.disabled = true;
+            btnEnviar.textContent = 'Enviando...';
+
+            fetch(formulario.action, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json'
+                },
+                body: formData
+            })
+            .then(async (res) => {
+                const data = await res.json();
+                if (!res.ok) {
+                    const primerError = data.errors ? Object.values(data.errors).flat()[0] : (data.message || "Error al enviar");
+                    alert(primerError);
+                    return;
+                }
+                alert(data.mensaje);
+                formulario.reset();
+            })
+            .catch(() => {
+                alert("Error de conexión con el servidor");
+            })
+            .finally(() => {
+                btnEnviar.disabled = false;
+                btnEnviar.textContent = 'Enviar solicitud';
+            });
+
         } else {
             alert('Por favor, revise los campos marcados en rojo antes de enviar el formulario.');
         }
     });
 
-    // Funciones visuales para marcar errores
     function marcarError(elemento, mensaje) {
         elemento.style.borderColor = '#d9534f';
         let errorDiv = elemento.parentNode.querySelector('.error-msg');
