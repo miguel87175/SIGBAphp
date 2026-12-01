@@ -150,9 +150,22 @@ function validarRegTelAcudiente(valor) {
 }
 
 function validarRegPassword(valor) {
-    if (valor === "")     return "La contraseña es obligatoria";
-    if (valor.length < 6) return "La contraseña debe tener al menos 6 caracteres";
-    return "";
+    if (valor === "") {
+        return "La contraseña es obligatoria";
+    }
+    if (valor.length < 8) {
+        return "La contraseña debe tener al menos 8 caracteres";
+    }
+    // Verifica que tenga al menos una letra mayúscula (A-Z)
+    if (!/[A-Z]/.test(valor)) {
+        return "La contraseña debe incluir al menos una letra mayúscula";
+    }
+    // Verifica que tenga al menos un carácter especial (símbolos)
+    if (!/[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/;'`~]/.test(valor)) {
+        return "La contraseña debe incluir al menos un carácter especial (ej: ! @ # $ % etc.)";
+    }
+    
+    return ""; // Si pasa todo, no hay error
 }
 
 function validarRegPassword2(valor, original) {
@@ -353,6 +366,8 @@ registroForm.addEventListener("submit", (e) => {
     const tipoDoc  = regTipoDocInput.value;
     const numDoc   = regNumDocInput.value.trim();
     const fechaNac = regFechaNacInput.value;
+    const esProfesionalCheck = document.getElementById("esProfesional")?.checked || false;
+    const rolAsignado = esProfesionalCheck ? "Profesional" : "Aprendiz";
 
     // --- Acudiente (solo si es menor) ---
     const edad = calcularEdad(fechaNac);
@@ -432,7 +447,7 @@ registroForm.addEventListener("submit", (e) => {
         numDoc,
         fechaNac,
         password,
-        rol: "Aprendiz",
+        rol: rolAsignado,
         aceptaTerminos: true,
         fechaAceptacion: new Date().toISOString()
     };
@@ -443,7 +458,34 @@ registroForm.addEventListener("submit", (e) => {
     }
 
     usuarios.push(nuevoUsuario);
-    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    const formData = new FormData(registroForm);
+formData.set("esProfesional", document.getElementById("esProfesional")?.checked ? "1" : "0");
+
+fetch(registroForm.action, {
+    method: "POST",
+    headers: {
+        "X-Requested-With": "XMLHttpRequest",
+        "Accept": "application/json",
+    },
+    body: formData,
+})
+    .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+            const primerError = data.errors ? Object.values(data.errors).flat()[0] : (data.message || "Error al registrar");
+            mostrarMensaje(mensajeRegistro, primerError, "error");
+            return;
+        }
+        mostrarMensaje(mensajeRegistro, data.mensaje || "¡Registro exitoso!", "exito");
+        setTimeout(() => {
+            registroForm.reset();
+            if (campoAcudiente) campoAcudiente.hidden = true;
+            window.location.href = "/login";
+        }, 1200);
+    })
+    .catch(() => {
+        mostrarMensaje(mensajeRegistro, "No se pudo conectar con el servidor", "error");
+    });
 
     mostrarMensaje(mensajeRegistro, "¡Registro exitoso! Redirigiendo al login...", "exito");
 

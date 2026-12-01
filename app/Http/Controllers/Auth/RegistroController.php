@@ -3,55 +3,50 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\Aprendiz;
-use App\Models\User;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class RegistroController extends Controller
 {
     public function store(Request $request)
     {
-        $datos = $request->validate([
-            'nombres'         => 'required|string|max:120',
-            'apellidos'       => 'required|string|max:120',
-            'numdocumento'    => 'required|integer|unique:usuario,numdocumento',
-            'correo'          => 'required|email|max:150|unique:usuario,correo',
-            'telefono'        => 'nullable|integer',
-            'usuario'         => 'required|string|max:100|unique:usuario,usuario',
-            'contraseña'      => 'required|string|min:6',
-            'rol'             => 'nullable|string|max:40',
-            // Campos específicos de aprendiz (ajusta según tu formulario)
-            'ficha_idFicha'   => 'nullable|integer|exists:ficha,idFicha',
-            'fechanacimiento' => 'nullable|string|max:40',
-            'edad'            => 'nullable|integer',
+        // 1. Validar los datos
+        $validated = $request->validate([
+            'regUsuario'  => ['required', 'string', 'min:3', 'max:120'],
+            'regEmail'    => ['required', 'email', 'max:150', 'unique:usuario,correo'],
+            'regNumDoc'   => ['required', 'string', 'min:6', 'max:20', 'unique:usuario,numdocumento'],
+            'regPassword' => ['required', 'string', 'min:8', 'max:100'],
         ]);
 
-        DB::transaction(function () use ($datos) {
-            $rol = $datos['rol'] ?? 'aprendiz';
+        // 2. Tomar el nombre completo tal cual lo escribió el usuario
+        $nombreCompleto = trim($validated['regUsuario']);
 
-            $user = User::create([
-                'nombres'      => $datos['nombres'],
-                'apellidos'    => $datos['apellidos'],
-                'numdocumento' => $datos['numdocumento'],
-                'correo'       => $datos['correo'],
-                'telefono'     => $datos['telefono'] ?? null,
-                'usuario'      => $datos['usuario'],
-                'contraseña'   => Hash::make($datos['contraseña']),
-                'rol'          => $rol,
-            ]);
+        // 3. Generar nombre de usuario único
+        $baseUsuario = Str::slug($validated['regUsuario'], '');
+        $baseUsuario = $baseUsuario !== '' ? substr($baseUsuario, 0, 80) : 'user';
+        $nick = $baseUsuario . rand(10, 999);
 
-            if ($rol === 'aprendiz') {
-                Aprendiz::create([
-                    'usuario_id'      => $user->id,
-                    'ficha_idFicha'   => $datos['ficha_idFicha'] ?? null,
-                    'fechanacimiento' => $datos['fechanacimiento'] ?? null,
-                    'edad'            => $datos['edad'] ?? null,
-                ]);
-            }
-        });
+        // 4. Asignar rol
+        $rol = $request->boolean('esProfesional') ? 'Profesional' : 'Aprendiz';
 
-        return redirect()->route('login')->with('success', 'Registro exitoso.');
+        // 5. Crear el usuario en la base de datos (SIN 'apellidos')
+        $usuarioCreado = Usuario::create([
+            'nombres'      => $nombreCompleto, // Guardamos todo aquí
+            'numdocumento' => $validated['regNumDoc'],
+            'correo'       => strtolower(trim($validated['regEmail'])),
+            'telefono'     => $request->filled('regTelAcudiente') ? $request->input('regTelAcudiente') : null,
+            'usuario'      => $nick,
+            'contraseña'   => Hash::make($validated['regPassword']),
+            'rol'          => $rol,
+        ]);
+
+        // 6. Retornar respuesta exitosa
+        return response()->json([
+            'ok' => true,
+            'mensaje' => '¡Registro exitoso!',
+            'id' => $usuarioCreado->id,
+        ], 201);
     }
 }

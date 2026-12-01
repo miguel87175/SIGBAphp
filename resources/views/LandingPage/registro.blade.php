@@ -14,7 +14,7 @@
 <body style="background-image: url('{{ asset('img/SENAA.png') }}'); ...">
 
     <main class="login-container">
-<form class="form" id="registroForm" action="{{ route('registro.store') }}" method="POST" novalidate>
+<form class="form" id="registroForm" action="{{ route('AlmacenarRegistro') }}" method="POST" novalidate>
             @csrf
         <!-- ============ HEADER (Conectado con tu CSS) ============ -->
         <header class="login-header">
@@ -198,6 +198,12 @@
                 </div>
             </fieldset>
 
+            <div class="input-group terminos-grupo">
+                 <label class="checkbox-terminos">
+                    <input type="checkbox" id="esProfesional" name="esProfesional" value="1">
+                    <span class="texto-terminos">¿Eres profesional?</span>
+                </label>
+            </div>
             <!-- ============ TÉRMINOS Y CONDICIONES ============ -->
             <div class="input-group terminos-grupo">
                 <label class="checkbox-terminos">

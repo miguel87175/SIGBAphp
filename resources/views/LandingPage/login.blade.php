@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bienestar al Aprendiz - SENA</title>
-    
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="    " rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="inisio.css">
+
     @vite(['resources/css/LandingPage/login.css', 'resources/js/LandingPage/login.js'])
 </head> 
 <body style="background-image: url('{{ asset('img/SENAA.png') }}'); ...">
@@ -37,11 +36,11 @@
             <p class="texto-info">Selecciona el tipo de usuario:</p>
 
             <div class="user-type-selector">
-                <button type="button" class="type-btn active">
+                <button type="button" class="type-btn active" data-rol="Aprendiz">
                     <i class="fa-solid fa-graduation-cap"></i> Aprendiz
                     <i class="fa-solid fa-circle-check check-icon"></i>
                 </button>
-                <button type="button" class="type-btn">
+                <button type="button" class="type-btn" data-rol="Profesional">
                     <i class="fa-solid fa-gear"></i> Profesional
                 </button>
             </div>
@@ -102,7 +101,5 @@
         </form>
 
     </div>
-    
-    <script src="inisio.js"></script>
 </body>
 </html>

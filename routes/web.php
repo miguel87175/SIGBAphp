@@ -59,4 +59,6 @@ Route::get('/aprendices/{id}/editar', [PersonaController::class, 'editar'])
 
 Route::put('/aprendices/{id}', [PersonaController::class, 'actualizar'])
     ->whereNumber('id');
-Route::post('/registro', [RegistroController::class, 'store'])->name('registro.store');
+Route::post('/registro', [RegistroController::class, 'store'])->name('AlmacenarRegistro');
+
+Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'])->name('VerificarLogin');

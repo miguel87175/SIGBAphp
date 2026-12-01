@@ -3,6 +3,7 @@ const USUARIO_DEFAULT = {
     usuario: "admin",
     email: "admin@test.com",
     password: "1234567",
+    rol: "Profesional" // Le agregué el rol por defecto para que no falle
 };
 
 function cargarUsuarios() {
@@ -79,11 +80,10 @@ loginForm.addEventListener("submit", (e) => {
 
     const usuario  = inputUsuario.value.trim();
     const password = inputPassword.value;
-    const recordar = document.getElementById("recordarme").checked;
 
-    // Obtener el rol seleccionado desde los botones visuales
+    // Obtener el rol seleccionado de los botones visuales
     const botonActivo = document.querySelector('.type-btn.active');
-    const rol = botonActivo ? botonActivo.getAttribute('data-rol') : "Aprendiz";
+    const rolSeleccionadoStr = botonActivo ? botonActivo.getAttribute('data-rol') : "Aprendiz";
 
     const msgUsuario  = validarUsuario(usuario);
     const msgPassword = validarPassword(password);
@@ -99,47 +99,53 @@ loginForm.addEventListener("submit", (e) => {
 
     mostrarMensaje(mensajeLogin, "Verificando...", "");
 
-    setTimeout(() => {
-        const encontrado = usuarios.find(u =>
-            (u.usuario.toLowerCase() === usuario.toLowerCase() ||
-             u.email.toLowerCase()   === usuario.toLowerCase()) &&
-            u.password === password
-        );
+    // CREAMOS EL FORMDATA PARA ENVIAR A LARAVEL
+    const formData = new FormData();
+    formData.append('loginUsuario', usuario);
+    formData.append('loginPassword', password);
+    formData.append('rolSeleccionado', rolSeleccionadoStr);
+    
+    // Necesitamos el Token CSRF de Laravel (lo sacamos del HTML)
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') 
+                      || document.querySelector('input[name="_token"]')?.value;
 
-        if (encontrado) {
-            mostrarMensaje(mensajeLogin, "¡Bienvenido, " + encontrado.usuario + "!", "exito");
-
-            const sesion = {
-                usuario: encontrado.usuario,
-                email: encontrado.email,
-                rol: rol,
-                hora: Date.now()
-            };
-
-            if (recordar) {
-                localStorage.setItem("sesionActiva", JSON.stringify(sesion));
-                sessionStorage.removeItem("sesionActiva");
-            } else {
-                sessionStorage.setItem("sesionActiva", JSON.stringify(sesion));
-                localStorage.removeItem("sesionActiva");
-            }
-
-            setTimeout(() => {
-                // Redirección (ajusta esto a tus rutas reales)
-                if (encontrado.usuario === "admin" || encontrado.email === "admin@test.com") {
-                    window.location.href = "/panel-administrador";
-                } else {
-                    window.location.href = "/Pagina-principal";
-                }
-            }, 900);
-
-        } else {
-            mostrarMensaje(mensajeLogin, "Usuario o contraseña incorrectos", "error");
+    fetch('/login', {
+        method: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': csrfToken
+        },
+        body: formData
+    })
+    .then(async (res) => {
+        const data = await res.json();
+        
+        if (!res.ok) {
+            mostrarMensaje(mensajeLogin, data.mensaje || "Error al iniciar sesión", "error");
             inputPassword.value = "";
-            inputPassword.classList.remove("ok");
             inputPassword.focus();
+            return;
         }
-    }, 700);
+
+        // Si todo sale bien:
+        mostrarMensaje(mensajeLogin, data.mensaje, "exito");
+
+        // Guardar sesión en localStorage (opcional, para mantener al usuario)
+        localStorage.setItem("sesionActiva", JSON.stringify(data.usuario));
+
+        setTimeout(() => {
+            // Redirección según el rol
+            if (rolSeleccionadoStr.toLowerCase() === "profesional") {
+                window.location.href = "/panel-administrador";
+            } else {
+                window.location.href = "/Pagina-principal";
+            }
+        }, 900);
+    })
+    .catch(() => {
+        mostrarMensaje(mensajeLogin, "No se pudo conectar con el servidor", "error");
+    });
 });
 
 // ==================== LÓGICA DE BOTONES Y OJITO ====================
