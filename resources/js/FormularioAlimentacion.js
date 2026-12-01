@@ -1,444 +1,147 @@
-
-// ============================================
-// 1. IDENTIFICAR EL FORMULARIO
-// ============================================
-
-const formulario = document.querySelector("form");
-
-
-// ============================================
-// 2. IDENTIFICAR LOS CAMPOS
-// ============================================
-
-const nombre = document.getElementById("nombre");
-const documento = document.getElementById("documento");
-const correo = document.getElementById("correo");
-const telefono = document.getElementById("telefono");
-
-const programa = document.getElementById("programa");
-const ficha = document.getElementById("ficha");
-const jornada = document.getElementById("jornada");
-const centro = document.getElementById("centro");
-
-const apoyoActual = document.getElementById("apoyo_actual");
-const frecuenciaAlimentacion = document.getElementById("frecuencia_alimentacion");
-const momentoAlimentacion = document.getElementById("momento_alimentacion");
-
-const situacion = document.getElementById("situacion");
-const personas = document.getElementById("personas");
-const ingresos = document.getElementById("ingresos");
-
-const justificacion = document.getElementById("justificacion");
-const declaracion = document.querySelector(
-    'input[name="declaracion"]'
-);
-
-
-// ============================================
-// 3. FUNCIÓN PARA MOSTRAR ERRORES
-// ============================================
-
-function mostrarError(campo, mensaje) {
-
-    campo.classList.add("campo-error");
-
-    let mensajeError = campo.parentElement.querySelector(
-        ".mensaje-error"
-    );
-
-    if (!mensajeError) {
-
-        mensajeError = document.createElement("small");
-
-        mensajeError.classList.add("mensaje-error");
-
-        campo.parentElement.appendChild(mensajeError);
-    }
-
-    mensajeError.textContent = mensaje;
-}
-
-
-// ============================================
-// 4. FUNCIÓN PARA LIMPIAR ERRORES
-// ============================================
-
-function limpiarError(campo) {
-
-    campo.classList.remove("campo-error");
-
-    const mensajeError = campo.parentElement.querySelector(
-        ".mensaje-error"
-    );
-
-    if (mensajeError) {
-        mensajeError.remove();
-    }
-}
-
-
-// ============================================
-// 5. VALIDAR CAMPOS VACÍOS
-// ============================================
-
-function validarVacio(campo, nombreCampo) {
-
-    if (campo.value.trim() === "") {
-
-        mostrarError(
-            campo,
-            "El campo " + nombreCampo + " es obligatorio."
-        );
-
-        return false;
-    }
-
-    limpiarError(campo);
-
-    return true;
-}
-
-
-// ============================================
-// 6. VALIDAR NOMBRES
-// ============================================
-
-function validarNombre() {
-
-    const expresion = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/;
-
-    if (!validarVacio(nombre, "de nombres")) {
-        return false;
-    }
-
-    if (!expresion.test(nombre.value.trim())) {
-
-        mostrarError(
-            nombre,
-            "Ingrese únicamente letras y espacios."
-        );
-
-        return false;
-    }
-
-    if (nombre.value.trim().length < 3) {
-
-        mostrarError(
-            nombre,
-            "El nombre debe tener al menos 3 caracteres."
-        );
-
-        return false;
-    }
-
-    limpiarError(nombre);
-
-    return true;
-}
-
-
-// ============================================
-// 7. VALIDAR DOCUMENTO
-// ============================================
-
-function validarDocumento() {
-
-    const expresion = /^[0-9]{5,20}$/;
-
-    if (!validarVacio(documento, "de documento")) {
-        return false;
-    }
-
-    if (!expresion.test(documento.value.trim())) {
-
-        mostrarError(
-            documento,
-            "Ingrese un documento válido de 5 a 20 números."
-        );
-
-        return false;
-    }
-
-    limpiarError(documento);
-
-    return true;
-}
-
-
-// ============================================
-// 8. VALIDAR CORREO
-// ============================================
-
-function validarCorreo() {
-
-    const expresion = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!validarVacio(correo, "de correo")) {
-        return false;
-    }
-
-    if (!expresion.test(correo.value.trim())) {
-
-        mostrarError(
-            correo,
-            "Ingrese un correo electrónico válido."
-        );
-
-        return false;
-    }
-
-    limpiarError(correo);
-
-    return true;
-}
-
-
-// ============================================
-// 9. VALIDAR TELÉFONO
-// ============================================
-
-function validarTelefono() {
-
-    const expresion = /^[0-9+\s()-]{7,20}$/;
-
-    if (!validarVacio(telefono, "de teléfono")) {
-        return false;
-    }
-
-    const digitos = telefono.value.replace(/\D/g, "");
-
-    if (
-        !expresion.test(telefono.value.trim()) ||
-        digitos.length < 7 ||
-        digitos.length > 15
-    ) {
-
-        mostrarError(
-            telefono,
-            "Ingrese un número de contacto válido."
-        );
-
-        return false;
-    }
-
-    limpiarError(telefono);
-
-    return true;
-}
-
-
-// ============================================
-// 10. VALIDAR INFORMACIÓN ACADÉMICA
-// ============================================
-
-function validarAcademico() {
-
-    let valido = true;
-
-    if (!validarVacio(programa, "del programa")) {
-        valido = false;
-    }
-
-    if (!validarVacio(ficha, "de ficha")) {
-        valido = false;
-    }
-
-    if (!validarVacio(centro, "del centro de formación")) {
-        valido = false;
-    }
-
-    if (!validarVacio(jornada, "de jornada")) {
-        valido = false;
-    }
-
-    return valido;
-}
-
-
-// ============================================
-// 11. VALIDAR INFORMACIÓN DEL APOYO ALIMENTARIO
-// ============================================
-
-function validarApoyoAlimentario() {
-
-    let valido = true;
-
-    if (!validarVacio(apoyoActual, "de apoyo alimentario actual")) {
-        valido = false;
-    }
-
-    if (!validarVacio(
-        frecuenciaAlimentacion,
-        "de frecuencia de dificultades alimentarias"
-    )) {
-        valido = false;
-    }
-
-    if (!validarVacio(
-        momentoAlimentacion,
-        "de momento del día"
-    )) {
-        valido = false;
-    }
-
-    return valido;
-}
-
-
-// ============================================
-// 12. VALIDAR INFORMACIÓN SOCIOECONÓMICA
-// ============================================
-
-function validarSocioeconomico() {
-
-    let valido = true;
-
-    if (!validarVacio(situacion, "de situación laboral")) {
-        valido = false;
-    }
-
-    if (!validarVacio(personas, "de personas a cargo")) {
-        valido = false;
-    }
-
-    if (!validarVacio(ingresos, "de ingresos")) {
-        valido = false;
-    }
-
-    return valido;
-}
-
-
-// ============================================
-// 13. VALIDAR JUSTIFICACIÓN
-// ============================================
-
-function validarJustificacion() {
-
-    if (!validarVacio(justificacion, "de justificación")) {
-        return false;
-    }
-
-    if (justificacion.value.trim().length < 20) {
-
-        mostrarError(
-            justificacion,
-            "Explique su situación con al menos 20 caracteres."
-        );
-
-        return false;
-    }
-
-    limpiarError(justificacion);
-
-    return true;
-}
-
-
-// ============================================
-// 14. VALIDAR DECLARACIÓN
-// ============================================
-
-function validarDeclaracion() {
-
-    let mensaje = document.getElementById(
-        "error-declaracion"
-    );
-
-    const contenedor = declaracion.closest(".check");
-
-    if (!declaracion.checked) {
-
-        if (!mensaje) {
-
-            mensaje = document.createElement("small");
-
-            mensaje.id = "error-declaracion";
-
-            mensaje.classList.add("mensaje-error");
-
-            contenedor.after(mensaje);
+document.addEventListener('DOMContentLoaded', () => {
+    const formulario = document.getElementById('formularioBienestar');
+
+    formulario.addEventListener('submit', function(event) {
+        event.preventDefault(); // Evita el envío automático para validar primero
+
+        let esValido = true;
+
+        // Función auxiliar para validar campos de texto requeridos
+        function validarTexto(id, nombreCampo, maxLength) {
+            const input = document.getElementById(id);
+            const valor = input.value.trim();
+            if (!valor) {
+                marcarError(input, `El campo "${nombreCampo}" es obligatorio.`);
+                esValido = false;
+            } else if (maxLength && valor.length > maxLength) {
+                marcarError(input, `El campo "${nombreCampo}" no debe superar los ${maxLength} caracteres.`);
+                esValido = false;
+            } else {
+                quitarError(input);
+            }
         }
 
-        mensaje.textContent =
-            "Debe aceptar la declaración para continuar.";
-
-        return false;
-    }
-
-    if (mensaje) {
-        mensaje.remove();
-    }
-
-    return true;
-}
-
-
-// ============================================
-// 15. VALIDACIÓN GENERAL DEL FORMULARIO
-// ============================================
-
-formulario.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const resultados = [
-        validarNombre(),
-        validarDocumento(),
-        validarCorreo(),
-        validarTelefono(),
-        validarAcademico(),
-        validarApoyoAlimentario(),
-        validarSocioeconomico(),
-        validarJustificacion(),
-        validarDeclaracion()
-    ];
-
-    const resultado = resultados.every(Boolean);
-
-    if (!resultado) {
-
-        const primerError = formulario.querySelector(
-            ".campo-error, #error-declaracion"
-        );
-
-        if (primerError) {
-            primerError.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
+        // Función auxiliar para validar menús desplegables (selects)
+        function validarSelect(id, nombreCampo) {
+            const select = document.getElementById(id);
+            if (!select.value) {
+                marcarError(select, `Debe seleccionar una opción en "${nombreCampo}".`);
+                esValido = false;
+            } else {
+                quitarError(select);
+            }
         }
 
-        alert("Por favor, revise los campos señalados.");
+        // --- 1. INFORMACIÓN PERSONAL ---
+        validarTexto('nombre', 'Nombres completos', 100);
+        
+        const documento = document.getElementById('documento');
+        const valDoc = documento.value.trim();
+        if (!valDoc) {
+            marcarError(documento, 'El número de documento es obligatorio.');
+            esValido = false;
+        } else if (!/^\d{5,20}$/.test(valDoc)) {
+            marcarError(documento, 'El número de documento debe contener solo números (entre 5 y 20 dígitos).');
+            esValido = false;
+        } else {
+            quitarError(documento);
+        }
 
-    } else {
+        const correo = document.getElementById('correo');
+        const valCorreo = correo.value.trim();
+        const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!valCorreo) {
+            marcarError(correo, 'El correo electrónico es obligatorio.');
+            esValido = false;
+        } else if (!regexCorreo.test(valCorreo)) {
+            marcarError(correo, 'Ingrese un correo electrónico válido (ej. ejemplo@correo.com).');
+            esValido = false;
+        } else {
+            quitarError(correo);
+        }
 
-        alert("El formulario se ha completado correctamente.");
+        const telefono = document.getElementById('telefono');
+        const valTel = telefono.value.trim();
+        if (!valTel) {
+            marcarError(telefono, 'El número de contacto es obligatorio.');
+            esValido = false;
+        } else if (!/^\d{7,20}$/.test(valTel.replace(/[\s\-\+]/g, ''))) {
+            marcarError(telefono, 'Ingrese un número de teléfono válido.');
+            esValido = false;
+        } else {
+            quitarError(telefono);
+        }
 
-        window.location.href = "/Pagina-principal";
+        // --- 2. INFORMACIÓN ACADÉMICA ---
+        validarTexto('programa', 'Programa de formación', 120);
+        validarTexto('ficha', 'Número de ficha', 30);
+        validarSelect('jornada', 'Jornada de formación');
+        validarTexto('centro', 'Centro de formación', 120);
 
+        // --- 3. INFORMACIÓN SOBRE EL APOYO DE ALIMENTACIÓN ---
+        validarSelect('estado_formacion', 'Estado de formación');
+        validarSelect('condicionamiento', 'Condicionamiento de matrícula');
+        validarSelect('apoyo_sostenimiento', 'Apoyo de sostenimiento regular o FIC');
+        validarSelect('registro_socioeconomico', 'Registro socioeconómico');
+
+        // --- 4. INFORMACIÓN SOCIOECONÓMICA ---
+        validarSelect('situacion', 'Situación laboral actual');
+        validarSelect('personas', 'Personas dependientes');
+        validarSelect('ingresos', 'Ingresos del hogar');
+        // El campo estrato es opcional, por lo que no se valida como obligatorio.
+
+        // --- 5. JUSTIFICACIÓN DE LA SOLICITUD ---
+        const justificacion = document.getElementById('justificacion');
+        const valJust = justificacion.value.trim();
+        if (!valJust) {
+            marcarError(justificacion, 'La justificación es obligatoria.');
+            esValido = false;
+        } else if (valJust.length < 20) {
+            marcarError(justificacion, 'La justificación debe tener al menos 20 caracteres.');
+            esValido = false;
+        } else if (valJust.length > 1500) {
+            marcarError(justificacion, 'La justificación no debe superar los 1500 caracteres.');
+            esValido = false;
+        } else {
+            quitarError(justificacion);
+        }
+
+        // --- 6. DECLARACIÓN DEL APRENDIZ ---
+        const declaracion = document.querySelector('input[name="declaracion"]');
+        if (!declaracion.checked) {
+            alert('Debe aceptar la declaración del aprendiz para poder continuar.');
+            esValido = false;
+        }
+
+        // --- RESULTADO FINAL ---
+        if (esValido) {
+            alert('¡Formulario validado con éxito! La solicitud ha sido registrada correctamente.');
+            formulario.submit(); // Envía el formulario si todo está correcto
+        } else {
+            alert('Por favor, revise los campos marcados en rojo antes de enviar el formulario.');
+        }
+    });
+
+    // Funciones visuales para marcar errores
+    function marcarError(elemento, mensaje) {
+        elemento.style.borderColor = '#d9534f';
+        let errorDiv = elemento.parentNode.querySelector('.error-msg');
+        if (!errorDiv) {
+            errorDiv = document.createElement('div');
+            errorDiv.className = 'error-msg';
+            errorDiv.style.color = '#d9534f';
+            errorDiv.style.fontSize = '0.85rem';
+            errorDiv.style.marginTop = '4px';
+            elemento.parentNode.appendChild(errorDiv);
+        }
+        errorDiv.textContent = mensaje;
     }
 
-});
-
-// ============================================
-// 16. LIMPIAR ERRORES AL REINICIAR
-// ============================================
-
-formulario.addEventListener("reset", function() {
-
-    setTimeout(function() {
-
-        document.querySelectorAll(".campo-error").forEach(
-            campo => limpiarError(campo)
-        );
-
-        document.querySelectorAll(
-            ".mensaje-error, #error-declaracion"
-        ).forEach(
-            mensaje => mensaje.remove()
-        );
-
-    }, 0);
-
+    function quitarError(elemento) {
+        elemento.style.borderColor = '#ccc';
+        let errorDiv = elemento.parentNode.querySelector('.error-msg');
+        if (errorDiv) {
+            errorDiv.remove();
+        }
+    }
 });

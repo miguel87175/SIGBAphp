@@ -42,7 +42,7 @@
                     <i class="fa-solid fa-circle-check check-icon"></i>
                 </button>
                 <button type="button" class="type-btn">
-                    <i class="fa-solid fa-gear"></i> Administrativo
+                    <i class="fa-solid fa-gear"></i> Profesional
                 </button>
             </div>
 

@@ -39,17 +39,18 @@ window.addEventListener("DOMContentLoaded", () => {
         nombreEl.textContent = "SIGBA · " + sesion.usuario;
     }
     if (badgeEl && sesion) {
-        badgeEl.textContent = sesion.rol;
-        if (sesion.rol.toLowerCase() === "profesional") {
-            badgeEl.classList.add("profesional");
-        }
+    const rol = sesion.rol || "Aprendiz";
+    badgeEl.textContent = rol;
+    if (rol.toLowerCase() === "profesional") {
+        badgeEl.classList.add("profesional");
     }
+}
 
     const panelProfesional    = document.getElementById("panelProfesional");
     const panelAprendiz       = document.getElementById("panelAprendiz");
     const carruselSec         = document.getElementById("carruselSection");
 
-    const esProfesional = sesion && sesion.rol.toLowerCase() === "profesional";
+    const esProfesional = Boolean(sesion && typeof sesion.rol === "string" && sesion.rol.toLowerCase() === "profesional");
 
     if (esProfesional) {
         panelProfesional?.classList.remove("oculto");
@@ -169,8 +170,8 @@ function inicializarPanelAprendiz() {
         let indiceActual = 0;
 
         const actualizar = () => {
-            carrusel.style.transform = `translateX(-${indiceActual * 100}%)`;
-        };
+    carrusel.style.transform = `translateX(-${indiceActual * 100}%)`;
+};
 
         btnAdelante.addEventListener("click", () => {
             indiceActual = (indiceActual + 1) % imagenes.length;

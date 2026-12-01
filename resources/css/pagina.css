@@ -1,5 +1,7 @@
 /* ==================== RESET BÁSICO ==================== */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -70,35 +72,41 @@ body {
 /* ==================== CARRUSEL FULL-WIDTH ==================== */
 /* ==================== CARRUSEL ==================== */
 .carrusel-fullwidth {
-    width: 100vw;
     position: relative;
-    left: 50%;
-    margin-left: -50vw;
+    width: 100%;
+    max-width: 100%;
     overflow: hidden;
-    background-color: #000;
-    height: 700px;
+    background-color: #076225;
+    height: 500px;
 }
 
 .carrusel {
     display: flex;
     height: 100%;
-    transition: transform 1s ease-in-out;
-    /* NO poner width fijo aquí: se calcula dinámicamente por el JS */
+    transition: transform 0.6s ease-in-out;
+}
+
+.carrusel > a {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: block;
+    text-decoration: none;
 }
 
 .carrusel-item {
-    flex: 0 0 100%;           /* cada slide ocupa el 100% del ancho visible */
+    flex: 0 0 100%;
+    width: 100%;
     height: 100%;
-    padding: 0 15px;          /* separación entre imágenes */
-    box-sizing: border-box;   /* el padding va por dentro del 100% */
+    padding: 0 15px;
 }
 
 .carrusel-item img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* cámbialo a contain si prefieres ver toda la imagen sin recortes */
     display: block;
-    border-radius: 10px;      /* opcional: esquinas redondeadas */
+    border-radius: 10px;
 }
 
 /* ==================== BOTONES ==================== */
@@ -200,6 +208,7 @@ footer {
     background-color: #f5f5f5;
     margin-top: 30px;
 }
+
 
 /* ==================== CALENDARIO ==================== */
 .calendario-container {

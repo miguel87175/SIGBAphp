@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Bienestar al Aprendiz | SENA</title>
+    <title>Apoyo de Alimentación | Bienestar al Aprendiz - SENA</title>
 
     <!-- Conexión con los estilos CSS -->
-    @vite(['resources/css/FormularioAlimentacion.css','resources/js/FormularioAlimentacion.js'])
+@vite(['resources/css/FormularioAlimentacion.css', 'resources/js/FormularioAlimentacion.js'])
 </head>
 
 <body>
@@ -27,21 +27,50 @@
 
     <main class="contenedor">
 
-        <section class="introduccion">
-            <h2>Solicitud de apoyo de alimentación</h2>
+        <section class="introduccion introduccion-alimentacion">
+            <div class="intro-contenido">
+                <span class="etiqueta-apoyo">APOYO SOCIOECONÓMICO</span>
+                <h2>Solicitud de apoyo de alimentación</h2>
+                <p>
+                    Este formulario permite recopilar información personal,
+                    académica y socioeconómica de los aprendices interesados
+                    en postularse al apoyo de alimentación del SENA.
+                </p>
 
-            <p>
-                Este formulario tiene como finalidad conocer las condiciones y
-                necesidades de los aprendices que solicitan el apoyo
-                de alimentación durante su proceso de formación.
+                <div class="aviso">
+                    <strong>Importante:</strong>
+                    El registro de la solicitud no garantiza la asignación del apoyo.
+                    La selección depende de la verificación de requisitos
+                </div>
+            </div>
+
+            <figure class="imagen-alimentacion">
+                <img
+                    src="https://www.arise-app.com/images/dishes/pt/prato-misto-com-arroz-frango-e-legumes-13yfk1.webp"
+                    alt="Plato de comida con arroz, pollo y vegetales"
+                    loading="lazy">
+                <figcaption></figcaption>
+            </figure>
+        </section>
+
+        <section class="seccion criterios">
+            <h3>Antes de postularte</h3>
+            <p class="descripcion">
+                De acuerdo con los criterios de referencia para esta postulación,
+                ten en cuenta las siguientes condiciones. El Centro de Formación
+                realizará la verificación correspondiente.
             </p>
 
-            <div class="aviso">
-                <strong>Importante:</strong>
-                El diligenciamiento de este formulario no garantiza
-                la asignación de un apoyo. Las solicitudes estarán
-                sujetas a los requisitos y convocatorias institucionales.
-            </div>
+            <ul class="lista-criterios">
+                <li>Encontrarte en estado de inducción o en formación en etapa lectiva.</li>
+                <li>No tener condicionamiento de matrícula vigente.</li>
+                <li>No ser beneficiario de otro apoyo de sostenimiento regular o FIC.</li>
+                <li>Diligenciar el formato de registro socioeconómico que facilita el centro de formación.</li>
+                <div class="aviso">
+                    <strong>Importante:</strong>
+                    Para este apoyo es necesario tener una cuenta bancaria vigente a nombre del aprendiz.
+                </div>
+            </ul>
         </section>
 
         <form id="formularioBienestar" novalidate>
@@ -137,56 +166,50 @@
                 <h3>3. Información sobre el apoyo de alimentación</h3>
 
                 <p class="descripcion">
-                    Responda las siguientes preguntas para conocer mejor
-                    sus necesidades relacionadas con la alimentación
-                    durante su proceso de formación.
+                    Responde estas preguntas para que el centro pueda revisar
+                    las condiciones relacionadas con tu postulación.
                 </p>
 
                 <div class="grupo-campos">
 
                     <div class="campo">
-                        <label for="apoyo_actual">
-                            ¿Actualmente recibe algún tipo de apoyo alimentario?
-                        </label>
+                        <label for="estado_formacion">¿En qué estado de formación te encuentras?</label>
+                        <select id="estado_formacion" name="estado_formacion" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="Inducción">Inducción</option>
+                            <option value="Etapa lectiva">Formación en etapa lectiva</option>
+                            <option value="Etapa productiva">Etapa productiva</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
 
-                        <select id="apoyo_actual" name="apoyo_actual" required>
+                    <div class="campo">
+                        <label for="condicionamiento">¿Tienes condicionamiento de matrícula vigente?</label>
+                        <select id="condicionamiento" name="condicionamiento" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="No">No</option>
+                            <option value="Sí">Sí</option>
+                            <option value="No sé">No sé</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="apoyo_sostenimiento">¿Eres beneficiario de apoyo de sostenimiento regular o FIC?</label>
+                        <select id="apoyo_sostenimiento" name="apoyo_sostenimiento" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="No">No</option>
+                            <option value="Sí">Sí</option>
+                            <option value="No sé">No sé</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="registro_socioeconomico">¿Ya diligenciaste el formato de registro socioeconómico del centro?</label>
+                        <select id="registro_socioeconomico" name="registro_socioeconomico" required>
                             <option value="">Seleccione una opción</option>
                             <option value="Sí">Sí</option>
                             <option value="No">No</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="frecuencia_alimentacion">
-                            ¿Con qué frecuencia tiene dificultades para acceder
-                            a una alimentación adecuada?
-                        </label>
-
-                        <select id="frecuencia_alimentacion"
-                                name="frecuencia_alimentacion" required>
-                            <option value="">Seleccione una opción</option>
-                            <option value="Nunca">Nunca</option>
-                            <option value="Rara vez">Rara vez</option>
-                            <option value="Algunas veces">Algunas veces</option>
-                            <option value="Frecuentemente">Frecuentemente</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="momento_alimentacion">
-                            ¿En qué momento del día necesita principalmente
-                            el apoyo alimentario?
-                        </label>
-
-                        <select id="momento_alimentacion"
-                                name="momento_alimentacion" required>
-                            <option value="">Seleccione una opción</option>
-                            <option value="Desayuno">Desayuno</option>
-                            <option value="Almuerzo">Almuerzo</option>
-                            <option value="Cena">Cena</option>
-                            <option value="Durante toda la jornada">
-                                Durante toda la jornada
-                            </option>
+                            <option value="No lo conozco">No lo conozco</option>
                         </select>
                     </div>
 
@@ -293,7 +316,7 @@
 
                     <textarea id="justificacion" name="justificacion"
                               rows="5" maxlength="1500"
-                              placeholder="Describa su situación alimentaria actual y explique cómo este apoyo contribuiría a su proceso de formación..."
+                              placeholder="Describa su situación y explique por qué considera importante recibir el apoyo de alimentación durante su proceso de formación..."
                               required></textarea>
                 </div>
 
@@ -335,6 +358,27 @@
             </div>
 
         </form>
+
+        <section class="seccion contacto-bienestar">
+            <h3>¿Necesitas orientación?</h3>
+            <p>
+                Para confirmar requisitos, fechas de convocatoria y el formato
+                de registro socioeconómico, comunícate con el área de
+                <strong>Bienestar al Aprendiz del Centro de Servicios Financieros</strong>.
+            </p>
+            <div class="datos-contacto">
+                <p><strong>Centro:</strong> Centro de Servicios Financieros - SENA</p>
+                <p><strong>Dirección:</strong> Carrera 13 No. 65-10, Bogotá D. C.</p>
+                <p><strong>PBX del centro:</strong> (601) 546 1500</p>
+                <p class="nota-contacto">
+                    Al comunicarte, solicita que te orienten con Bienestar al Aprendiz
+                    o con el equipo de apoyo socioeconómico.
+                </p>
+            </div>
+            <a class="enlace-contacto" href="https://www.sena.edu.co/es-co/ciudadano/Paginas/contactenos.aspx" target="_blank" rel="noopener">
+                Consultar canales oficiales de atención del SENA
+            </a>
+        </section>
 
         <footer>
             <p>Bienestar al Aprendiz - SENA</p>

@@ -22,7 +22,7 @@
     <div class="login-container">
         <div class="login-header">
             <div class="logo-sena">
-                <img src="('{{ asset('img/Logosimbolo_SENA_2022.svg.webp') }}')" alt="Logo-SENA" class="img-logo">
+                <img src="{{ asset('img/logosena.png') }}" alt="Logo SENA" class="img-logo">
             </div>
             <div class="separator"></div>
             <div class="header-text">
@@ -53,7 +53,7 @@
             
             <p class="cambio-form">
                 <!-- NOTA: Cambia el '#' por tu ruta de Laravel, ej: {{ route('login') }} -->
-                <a href="#" id="volverALogin2">← Volver al inicio de sesión</a>
+                <a href="{{ route('login') }}" id="volverALogin2">← Volver al inicio de sesión</a>
             </p>
         </form>
 

@@ -1,8 +1,6 @@
-
 /* =====================================
    1. CONFIGURACIÓN GENERAL
 ===================================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -16,11 +14,10 @@ body {
     line-height: 1.6;
 }
 
-
 /* =====================================
-   2. ENCABEZADO
+   2. ENCABEZADO INSTITUCIONAL
+   Se conserva el encabezado del formulario original.
 ===================================== */
-
 .encabezado {
     background-color: #00843d;
     color: white;
@@ -53,22 +50,18 @@ body {
     opacity: 0.9;
 }
 
-
 /* =====================================
    3. CONTENEDOR PRINCIPAL
 ===================================== */
-
 .contenedor {
     width: 90%;
     max-width: 950px;
     margin: 35px auto;
 }
 
-
 /* =====================================
-   4. INTRODUCCIÓN
+   4. INTRODUCCIÓN E IDENTIDAD DEL APOYO
 ===================================== */
-
 .introduccion {
     background-color: white;
     padding: 30px;
@@ -87,6 +80,22 @@ body {
     color: #555;
 }
 
+.introduccion-transporte {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+    align-items: center;
+    gap: 28px;
+}
+
+.etiqueta-apoyo {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #00843d;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
 .aviso {
     background-color: #edf7ef;
     border-left: 4px solid #00843d;
@@ -95,11 +104,30 @@ body {
     font-size: 14px;
 }
 
+.imagen-transporte {
+    margin: 0;
+    min-width: 0;
+}
+
+.imagen-transporte svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 230px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+.imagen-transporte figcaption {
+    margin-top: 7px;
+    color: #777;
+    font-size: 11px;
+    text-align: right;
+}
 
 /* =====================================
    5. SECCIONES DEL FORMULARIO
 ===================================== */
-
 .seccion {
     background-color: white;
     padding: 30px;
@@ -121,11 +149,35 @@ body {
     margin-bottom: 20px;
 }
 
+/* =====================================
+   6. CRITERIOS DE REFERENCIA
+===================================== */
+.criterios {
+    border-top: 4px solid #00843d;
+}
+
+.lista-criterios {
+    padding-left: 22px;
+    color: #444;
+}
+
+.lista-criterios li {
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+.nota-criterios {
+    margin-top: 18px;
+    padding: 13px 15px;
+    background: #f5f8f5;
+    border-radius: 6px;
+    color: #555;
+    font-size: 13px;
+}
 
 /* =====================================
-   6. ORGANIZACIÓN DE CAMPOS
+   7. ORGANIZACIÓN DE CAMPOS
 ===================================== */
-
 .grupo-campos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -145,11 +197,9 @@ body {
     color: #444;
 }
 
-
 /* =====================================
-   7. INPUTS Y SELECTS
+   8. INPUTS, SELECTS Y TEXTAREA
 ===================================== */
-
 .campo input,
 .campo select,
 .campo textarea {
@@ -175,55 +225,16 @@ body {
     resize: vertical;
 }
 
+/* =====================================
+   9. AVISOS DINÁMICOS
+===================================== */
+.aviso-secundario {
+    margin-top: 8px;
+}
 
 /* =====================================
-   8. OPCIONES DE APOYO
+   10. DECLARACIÓN
 ===================================== */
-
-.opciones {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.opcion {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    border: 1px solid #ddd;
-    padding: 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.opcion:hover {
-    border-color: #00843d;
-    background-color: #f5faf6;
-}
-
-.opcion input {
-    margin-top: 5px;
-    accent-color: #00843d;
-}
-
-.opcion strong {
-    display: block;
-    color: #333;
-}
-
-.opcion small {
-    display: block;
-    color: #777;
-    margin-top: 5px;
-    font-size: 12px;
-}
-
-
-/* =====================================
-   9. DECLARACIÓN
-===================================== */
-
 .autorizacion {
     background-color: #fafffa;
 }
@@ -242,11 +253,9 @@ body {
     accent-color: #00843d;
 }
 
-
 /* =====================================
-   10. BOTONES
+   11. BOTONES
 ===================================== */
-
 .botones {
     display: flex;
     justify-content: flex-end;
@@ -282,11 +291,60 @@ body {
     background-color: #006b31;
 }
 
+/* =====================================
+   12. ERRORES DE VALIDACIÓN
+===================================== */
+.campo-error {
+    border: 1px solid #dc3545 !important;
+    background-color: #fff8f8 !important;
+}
+
+.mensaje-error {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
 
 /* =====================================
-   11. PIE DE PÁGINA
+   13. CONTACTO DE BIENESTAR
 ===================================== */
+.contacto-bienestar {
+    border-left: 4px solid #00843d;
+}
 
+.datos-contacto {
+    margin-top: 14px;
+    padding: 15px;
+    background: #f5f8f5;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.nota-contacto {
+    margin-top: 8px;
+    color: #666;
+    font-size: 12px;
+}
+
+.enlaces-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.enlace-contacto {
+    display: inline-block;
+    margin-top: 14px;
+    color: #007a38;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+/* =====================================
+   14. PIE DE PÁGINA
+===================================== */
 footer {
     text-align: center;
     padding: 25px;
@@ -298,13 +356,10 @@ footer small {
     font-size: 12px;
 }
 
-
 /* =====================================
-   12. DISEÑO RESPONSIVE
+   15. DISEÑO RESPONSIVE
 ===================================== */
-
 @media (max-width: 650px) {
-
     .encabezado {
         flex-direction: column;
         text-align: center;
@@ -314,11 +369,19 @@ footer small {
         text-align: center;
     }
 
-    .grupo-campos {
+    .introduccion-transporte {
         grid-template-columns: 1fr;
     }
 
-    .opciones {
+    .imagen-transporte svg {
+        max-height: 200px;
+    }
+
+    .imagen-transporte figcaption {
+        text-align: left;
+    }
+
+    .grupo-campos {
         grid-template-columns: 1fr;
     }
 
@@ -338,19 +401,9 @@ footer small {
     .introduccion {
         padding: 20px;
     }
-}
-/* CAMPOS CON ERRORES */
 
-.campo-error {
-    border: 1px solid #dc3545 !important;
-    background-color: #fff8f8;
-}
-
-/* MENSAJES DE ERROR */
-
-.mensaje-error {
-    color: #dc3545;
-    font-size: 12px;
-    margin-top: 4px;
-    display: block;
+    .enlaces-contacto {
+        flex-direction: column;
+        gap: 0;
+    }
 }

@@ -5,8 +5,7 @@
     font-family: 'Poppins', sans-serif; 
 }
 body {
-    /* Tu fondo actual... */
-    background: url('../IMG/SENAA.png') no-repeat center center;
+    background: url('img/SENAA.png') no-repeat center center;
     background-size: cover; 
     background-attachment: fixed;
     background-color: #1a2f22; 
@@ -17,81 +16,7 @@ body {
     align-items: center;    
     padding: 20px;
     position: relative;
-    
-    /* ¡ESTA ES LA CLAVE! Cambia 'hidden' por 'auto' o 'visible' */
-    overflow-y: auto; 
-}
-
-/* 2. EL CONTENEDOR CON SCROLL INTERNO */
-.login-container {
-    position: relative;
-    z-index: 2; 
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, rgba(30, 35, 40, 0.15) 100%);
-    backdrop-filter: blur(35px);      
-    border: 1px solid rgba(255, 255, 255, 0.3); 
-    border-top: 1px solid rgba(255, 255, 255, 0.7);
-    border-left: 1px solid rgba(255, 255, 255, 0.6);
-    padding: 35px 40px;
-    border-radius: 24px;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
-    width: 100%;
-    max-width: 460px;
-    color: #ffffff; 
-    
-    /* ESTO ARREGLA EL SCROLL INTERNO */
-    max-height: 90vh; 
-    overflow-y: auto; 
-}
-
-/* Hacer que la barra de scroll sea bonita y no estorbe */
-.login-container::-webkit-scrollbar {
-    width: 8px;
-}
-.login-container::-webkit-scrollbar-track {
-    background: transparent;
-}
-.login-container::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 10px;
-}
-.login-container::-webkit-scrollbar-thumb:hover {
-    background: #39a900;
-}
-
-/* 3. ESTILOS PARA LOS FIELDSET Y LEGEND (Se veían muy pegados) */
-.grupo-fieldset {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    padding: 15px 20px;
-    margin-bottom: 20px;
-    background: rgba(0, 0, 0, 0.1); /* Un fondo sutil para separar secciones */
-}
-
-.subtitulo-fieldset {
-    font-size: 14px;
-    font-weight: 600;
-    color: #39a900; /* Verde SENA */
-    padding: 0 10px;
-    margin-left: -5px;
-}
-
-/* 4. ARREGLAR EL SELECTOR (Tipo de documento) */
-select {
-    width: 100%;
-    padding: 14px 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    font-size: 14px;
-    background: rgba(0, 0, 0, 0.35); 
-    color: #ffffff; 
-    outline: none;
-    transition: all 0.3s ease;
-    appearance: none; /* Quita la flecha fea por defecto */
-}
-select:focus {
-    border-color: #39a900;
-    background: rgba(0, 0, 0, 0.4);
-    box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.2); 
+    overflow: hidden;
 }
 
 body::before {
