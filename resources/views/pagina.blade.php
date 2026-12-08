@@ -60,19 +60,19 @@
             <div class="cards-resumen">
                 <div class="card">
                     <h4>Aprendices registrados</h4>
-                    <p class="numero" id="totalAprendices">0</p>
+                    <p class="numero" id="totalPendientes">{{ $solicitudesPendientes->count() }}</p>
                 </div>
                 <div class="card">
                     <h4>Subsidios activos</h4>
-                    <p class="numero" id="totalSubsidios">0</p>
+                    <p class="numero" id="totalPendientes">{{ $solicitudesPendientes->count() }}</p>
                 </div>
                 <div class="card">
                     <h4>Eventos del mes</h4>
-                    <p class="numero" id="totalEventos">0</p>
+                    <p class="numero" id="totalPendientes">{{ $solicitudesPendientes->count() }}</p>
                 </div>
                 <div class="card">
                     <h4>Solicitudes pendientes</h4>
-                    <p class="numero" id="totalPendientes">0</p>
+                    <p class="numero" id="totalPendientes">{{ $solicitudesPendientes->count() }}</p>
                 </div>
             </div>
 
@@ -86,7 +86,7 @@
                 </div>
             </div>
 
-            <div class="tabla-subsidio">
+                        <div class="tabla-subsidio">
                 <h4>Solicitudes pendientes</h4>
                 <table>
                     <thead>
@@ -99,29 +99,37 @@
                             <th>Acciones</th>
                         </tr>
                     </thead>
-                    <tbody id="tablaPendientesBody"></tbody>
+                    <tbody id="tablaPendientesBody">
+                        <!-- BUCLE DE LARAVEL PARA MOSTRAR LAS SOLICITUDES -->
+                        @forelse($solicitudesPendientes as $solicitud)
+                        <tr>
+                            <td>{{ $solicitud->idsolicitudapoyo }}</td>
+                            <td>{{ $solicitud->nombre ?? 'Aprendiz' }}</td> <!-- Si tienes la relación con el aprendiz aquí -->
+                            <td>{{ $solicitud->ficha ?? 'N/A' }}</td>
+                            <td>{{ $solicitud->tipo_apoyo }}</td>
+                            <td><span class="badge-en-espera">{{ $solicitud->estado }}</span></td>
+                            <td>
+                                <!-- BOTONES PARA APROBAR O DENEGAR -->
+                                <form action="{{ route('admin.solicitudes.estado', $solicitud->idsolicitudapoyo) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    <input type="hidden" name="estado" value="Aprobado">
+                                    <button type="submit" style="background: green; color: white; border: none; padding: 5px; border-radius: 5px; cursor: pointer;">Aprobar</button>
+                                </form>
+                                
+                                <form action="{{ route('admin.solicitudes.estado', $solicitud->idsolicitudapoyo) }}" method="POST" style="display:inline;">
+                                    @csrf
+                                    <input type="hidden" name="estado" value="Denegado">
+                                    <button type="submit" style="background: red; color: white; border: none; padding: 5px; border-radius: 5px; cursor: pointer;">Denegar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="6" style="text-align: center;">No hay solicitudes pendientes</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
                 </table>
-            </div>
-
-            <div class="form-evento oculto" id="formEvento">
-                <h4>Nuevo evento</h4>
-                <form id="crearEventoForm">
-                    <div class="input-group">
-                        <label for="evTitulo">Título</label>
-                        <input type="text" id="evTitulo" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="evFecha">Fecha</label>
-                        <input type="date" id="evFecha" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="evDescripcion">Descripción</label>
-                        <textarea id="evDescripcion" rows="3" required></textarea>
-                    </div>
-                    <button type="submit" class="btn">Guardar evento</button>
-                    <button type="button" class="btn-cancelar" id="btnCancelarEvento">Cancelar</button>
-                </form>
-                <p class="mensaje" id="mensajeEvento"></p>
             </div>
 
         </section>

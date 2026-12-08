@@ -35,20 +35,21 @@ window.addEventListener("DOMContentLoaded", () => {
     const nombreEl = document.getElementById("nombreUsuario");
     const badgeEl  = document.getElementById("badgeRol");
 
+    // Arreglo del "undefined": Usamos 'nombres' que es como lo guarda tu login
     if (nombreEl && sesion) {
-        nombreEl.textContent = "SIGBA · " + sesion.usuario;
+        nombreEl.textContent = "SIGBA · " + (sesion.nombres || sesion.usuario || "Usuario");
     }
     if (badgeEl && sesion) {
-    const rol = sesion.rol || "Aprendiz";
-    badgeEl.textContent = rol;
-    if (rol.toLowerCase() === "profesional") {
-        badgeEl.classList.add("profesional");
+        const rol = sesion.rol || "Aprendiz";
+        badgeEl.textContent = rol;
+        if (rol.toLowerCase() === "profesional") {
+            badgeEl.classList.add("profesional");
+        }
     }
-}
 
-    const panelProfesional    = document.getElementById("panelProfesional");
-    const panelAprendiz       = document.getElementById("panelAprendiz");
-    const carruselSec         = document.getElementById("carruselSection");
+    const panelProfesional = document.getElementById("panelProfesional");
+    const panelAprendiz    = document.getElementById("panelAprendiz");
+    const carruselSec      = document.getElementById("carruselSection");
 
     const esProfesional = Boolean(sesion && typeof sesion.rol === "string" && sesion.rol.toLowerCase() === "profesional");
 
@@ -56,7 +57,8 @@ window.addEventListener("DOMContentLoaded", () => {
         panelProfesional?.classList.remove("oculto");
         panelAprendiz?.classList.add("oculto");
         carruselSec?.classList.add("oculto");
-        inicializarPanelProfesional();
+        // YA NO LLAMAMOS A inicializarPanelProfesional() PORQUE LARAVEL DIBUJA LA TABLA
+        inicializarFormulariosProfesional(); 
     } else {
         panelAprendiz?.classList.remove("oculto");
         panelProfesional?.classList.add("oculto");
@@ -65,51 +67,9 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 // ==================================================================
-// ==================== PANEL PROFESIONAL ========================
+// ==================== FORMULARIOS DEL PROFESIONAL =================
 // ==================================================================
-function inicializarPanelProfesional() {
-
-    const solicitudes = [
-        { id: 1, nombre: "Tomas Luna Ramos",       ficha: "2555555", tipo: "Transporte",   estado: "Pendiente" },
-        { id: 2, nombre: "María Fernanda Gómez",   ficha: "2555555", tipo: "Alimentación", estado: "Pendiente" },
-        { id: 3, nombre: "Juan Sebastián Pérez",   ficha: "2555556", tipo: "Transporte",   estado: "Aprobado"  },
-        { id: 4, nombre: "Laura Valentina Rojas",  ficha: "2555557", tipo: "Alimentación", estado: "Pendiente" }
-    ];
-
-    document.getElementById("totalAprendices").textContent = 124;
-    document.getElementById("totalSubsidios").textContent  = 87;
-    document.getElementById("totalEventos").textContent    = 6;
-    document.getElementById("totalPendientes").textContent =
-        solicitudes.filter(s => s.estado === "Pendiente").length;
-
-    const tbody = document.getElementById("tablaPendientesBody");
-    if (tbody) {
-        tbody.innerHTML = "";
-        solicitudes.forEach((s, i) => {
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-                <td>${i + 1}</td>
-                <td>${s.nombre}</td>
-                <td>${s.ficha}</td>
-                <td>${s.tipo}</td>
-                <td><span class="estado ${s.estado.toLowerCase()}">${s.estado}</span></td>
-                <td>
-                    <button class="btn-aprobar"  data-id="${s.id}">Aprobar</button>
-                    <button class="btn-rechazar" data-id="${s.id}">Rechazar</button>
-                </td>
-            `;
-            tbody.appendChild(tr);
-        });
-
-        tbody.addEventListener("click", (e) => {
-            const btn = e.target.closest("button");
-            if (!btn) return;
-            const id = btn.dataset.id;
-            const accion = btn.classList.contains("btn-aprobar") ? "Aprobado" : "Rechazado";
-            alert(`Solicitud #${id} → ${accion}`);
-        });
-    }
-
+function inicializarFormulariosProfesional() {
     const formEvento = document.getElementById("formEvento");
 
     document.getElementById("btnCrearEvento")?.addEventListener("click", () => {
@@ -119,16 +79,6 @@ function inicializarPanelProfesional() {
 
     document.getElementById("btnCancelarEvento")?.addEventListener("click", () => {
         formEvento?.classList.add("oculto");
-    });
-
-    document.getElementById("btnAprobarSubsidio")?.addEventListener("click", () => {
-        alert("Aquí abrirías el listado completo de subsidios pendientes.");
-    });
-    document.getElementById("btnVerAprendices")?.addEventListener("click", () => {
-        alert("Aquí abrirías la tabla completa de aprendices.");
-    });
-    document.getElementById("btnGenerarReporte")?.addEventListener("click", () => {
-        alert("Aquí generarías un PDF o Excel con el reporte.");
     });
 
     document.getElementById("crearEventoForm")?.addEventListener("submit", (e) => {
@@ -170,8 +120,8 @@ function inicializarPanelAprendiz() {
         let indiceActual = 0;
 
         const actualizar = () => {
-    carrusel.style.transform = `translateX(-${indiceActual * 100}%)`;
-};
+            carrusel.style.transform = `translateX(-${indiceActual * 100}%)`;
+        };
 
         btnAdelante.addEventListener("click", () => {
             indiceActual = (indiceActual + 1) % imagenes.length;
@@ -267,7 +217,7 @@ function inicializarPanelAprendiz() {
         renderizar();
     }
 
-    // ---- TABLA TRANSPORTE ----
+    // ---- TABLA TRANSPORTE (Datos estáticos de aprendiz) ----
     const transporte = [
         { nombre: "Tomas Luna Ramos",         cedula: "1.020.345.678", ficha: "2555555", estado: "Activo" },
         { nombre: "María Fernanda Gómez",     cedula: "1.045.678.912", ficha: "2555555", estado: "Activo" },
@@ -277,6 +227,7 @@ function inicializarPanelAprendiz() {
 
     const tbodyT = document.getElementById("tablaSubsidioBody");
     if (tbodyT) {
+        tbodyT.innerHTML = "";
         transporte.forEach((ap, i) => {
             const tr = document.createElement("tr");
             const clase = ap.estado.toLowerCase() === "activo" ? "activo" : "pendiente";
@@ -291,7 +242,7 @@ function inicializarPanelAprendiz() {
         });
     }
 
-    // ---- TABLA ALIMENTACIÓN ----
+    // ---- TABLA ALIMENTACIÓN (Datos estáticos de aprendiz) ----
     const alimentacion = [
         { nombre: "Tomas Luna Ramos",       cedula: "1.020.345.678", ficha: "2555555", estado: "Activo" },
         { nombre: "María Fernanda Gómez",   cedula: "1.045.678.912", ficha: "2555555", estado: "Pendiente" },
@@ -300,6 +251,7 @@ function inicializarPanelAprendiz() {
 
     const tbodyA = document.getElementById("tablaAlimentacionBody");
     if (tbodyA) {
+        tbodyA.innerHTML = "";
         alimentacion.forEach((ap, i) => {
             const tr = document.createElement("tr");
             const clase = ap.estado.toLowerCase() === "activo" ? "activo" : "pendiente";

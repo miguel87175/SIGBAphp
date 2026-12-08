@@ -63,10 +63,20 @@ class FormularioTransporteController extends Controller
             'justificacion' => $validated['justificacion'],
         ]);
 
-        // 3. Respuesta para el JS
+               // ... (código anterior donde guardas en FormularioAlimentacion) ...
+
+        // CREAR LA SOLICITUD EN ESTADO EN ESPERA
+                // CREAR LA SOLICITUD EN ESTADO EN ESPERA
+        \App\Models\SolicitudApoyo::create([
+            'tipo_apoyo' => 'Alimentacion', // <-- Cambia esto a 'Transporte' o 'Monetario'
+            'formulario_id' => $formulario->id, // <-- Asegúrate de que tu variable se llame $formulario
+            'estado' => 'En Espera',
+            'fechaSolicitud' => now(),
+        ]);
+
         return response()->json([
             'ok' => true,
-            'mensaje' => '¡Solicitud de transporte enviada con éxito!'
+            'mensaje' => '¡Solicitud de alimentación enviada! Estado actual: En Espera.'
         ], 201);
     }
 }

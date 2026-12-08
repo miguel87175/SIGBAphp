@@ -4,10 +4,12 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Models\Aprendiz;
 use App\Http\Controllers\Auth\RegistroController;
+use App\Http\Controllers\AdminSolicitudController;
 
-Route::get('/', function () {
-    return view('pagina'); // O la vista que corresponda
-});
+
+Route::get('/', [AdminSolicitudController::class, 'index'])->name('pagina');
+// O si entras por /pagina:
+Route::get('/pagina', [AdminSolicitudController::class, 'index'])->name('pagina');
 // interfaz de inicio de sesión
 Route::get('/login', function () {
     return view('LandingPage.login'); // o la vista que corresponda
@@ -21,9 +23,10 @@ Route::get('/olvido-contraseña', function () {
     return view('LandingPage.olvido'); // o la vista que corresponda
 })->name('olvido-contraseña');
 
-Route::get('/Pagina-principal', function () {
-    return view('pagina'); // o la vista que corresponda
-})->name('pagina');
+Route::get('/Pagina-principal', [AdminSolicitudController::class, 'index'])->name('pagina');
+
+// Ruta para los botones de Aprobar/Denegar
+Route::post('/admin/solicitudes/{id}/estado', [AdminSolicitudController::class, 'cambiarEstado'])->name('admin.solicitudes.estado');
 
 // Opción directa retornando la vista
 Route::get('/iniciar-sesion', function () {
@@ -45,6 +48,10 @@ Route::get('/Formulario-Monetario', function () {
 Route::get('/Formulario-Transporte', function () {
     return view('FormularioTransporte');
 })->name('formulario.transporte');
+
+Route::get('/admin/solicitudes', [App\Http\Controllers\AdminSolicitudController::class, 'index'])->name('admin.solicitudes.index');
+
+Route::post('/admin/solicitudes/{id}/estado', [App\Http\Controllers\AdminSolicitudController::class, 'cambiarEstado'])->name('admin.solicitudes.estado');
 
 Route::get('/personas', [PersonaController::class, 'mostrar']);
 
